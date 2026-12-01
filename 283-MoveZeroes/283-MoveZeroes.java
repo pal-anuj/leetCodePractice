@@ -1,18 +1,14 @@
-// Last updated: 13/08/2026, 22:35:38
+// Last updated: 01/12/2026, 18:59:57
 1class Solution {
 2    public void moveZeroes(int[] nums) {
-3        int n= nums.length;
-4        int l= 0;
-5        for(int r=0;r<n;r++){
-6            if(nums[r]!=0){
-7                swap(l++, r, nums);
-8            }
-9        }
-10    }
-11
-12    private static void swap(int i,int j, int[] nums){
-13        int temp= nums[i];
-14        nums[i]= nums[j];
-15        nums[j]= temp;
-16    }
-17}
+3        int nextNonZero = 0;
+4        for (int i = 0; i < nums.length; i++) {
+5            if (nums[i] != 0) {
+6                int temp = nums[nextNonZero];
+7                nums[nextNonZero] = nums[i];
+8                nums[i] = temp;
+9                nextNonZero++;
+10            }
+11        }
+12    }
+13}
