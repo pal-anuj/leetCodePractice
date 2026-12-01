@@ -1,4 +1,4 @@
-// Last updated: 02/12/2026, 00:22:54
+// Last updated: 02/12/2026, 00:25:07
 1class Solution {
 2    public int[] twoSum(int[] numbers, int target) {
 3        // int n = numbers.length;
@@ -15,14 +15,13 @@
 14
 15        while (l < h) {
 16            int sum = numbers[l] + numbers[h];
-17            if (sum > target) {
-18                h--;
-19            } else if (sum < target) {
-20                l++;
-21            } else {
-22                return new int[] { l + 1, h + 1 };
-23            }
-24        }
-25        return new int[2];
-26    }
-27}
+17            if (sum == target) {
+18                return new int[] { l + 1, h + 1 };
+19            } else if (sum > target) {
+20                h--;
+21            } else
+22                l++;
+23        }
+24        return new int[2];
+25    }
+26}
