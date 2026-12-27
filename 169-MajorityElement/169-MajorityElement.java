@@ -1,28 +1,18 @@
-// Last updated: 19/12/2025, 06:28:57
+// Last updated: 27/12/2026, 12:17:40
 1class Solution {
 2    public int majorityElement(int[] nums) {
-3
-4        int count=1;
-5        int res=0;
-6        for(int i=1;i<nums.length;i++){
-7            if(nums[res]==nums[i])
-8                count++;
-9            else{
-10                count--;
-11                if(count==0){
-12                    res=i;
-13                    count=1;
-14                }
-15            }    
-16        }
-17
-18        count=0;
-19        for(int i=0;i<nums.length;i++){
-20            if(nums[res]==nums[i])
-21                count++;
-22        }
-23         
-24        if(count <= nums.length/2) return -1; 
-25        return nums[res];
-26    }
-27}
+3        Map<Integer, Integer> freq = new HashMap<>();
+4        int n = nums.length;
+5
+6        for (int i = 0; i < nums.length; i++) {
+7            freq.put(nums[i], freq.getOrDefault(nums[i], 0) + 1);
+8        }
+9
+10        for(Map.Entry<Integer,Integer> entry : freq.entrySet()){
+11            if(entry.getValue() > n/2){
+12                return entry.getKey();
+13            }
+14        }
+15        return -1;
+16    }
+17}
